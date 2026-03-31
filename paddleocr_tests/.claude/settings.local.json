@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(nvidia-smi)",
+      "Bash(docker --version)",
+      "Bash(docker info:*)",
+      "Bash(docker run:*)",
+      "Bash(sudo docker:*)"
+    ]
+  }
+}
