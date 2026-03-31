@@ -6,7 +6,8 @@
 
 set -e
 
-MODEL="Qwen/Qwen3.5-27B-GPTQ-Int4"
+MODEL="Qwen/Qwen3.5-27B"
+#MODEL="Qwen/Qwen3.5-35B-A3B"
 CONTAINER_NAME="vllm-qwen"
 PORT=8000
 
@@ -59,12 +60,11 @@ docker run -d \
     --ipc=host \
     vllm/vllm-openai:latest \
     --model ${MODEL} \
-    --tensor-parallel-size 2 \
-    --gpu-memory-utilization 0.90 \
-    --max-model-len 4096 \
-    --quantization gptq_marlin \
-    --dtype float16 \
-    --enforce-eager \
+    --gpu-memory-utilization 0.98 \
+    --max-model-len 131072 \
+    --trust-remote-code \
+    --enable-auto-tool-choice \
+    --tool-call-parser qwen3_coder \
     --reasoning-parser qwen3
 
 echo -e "${GREEN}[OK]${NC} Contenedor iniciado"
@@ -135,3 +135,4 @@ echo "  - Ver logs:      docker logs -f ${CONTAINER_NAME}"
 echo "  - Detener:       docker stop ${CONTAINER_NAME}"
 echo "  - Reiniciar:     docker restart ${CONTAINER_NAME}"
 echo ""
+

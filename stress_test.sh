@@ -4,9 +4,9 @@
 
 HOST="${1:-localhost}"
 PORT="${2:-8000}"
-MODEL="${3:-lovedheart/Qwen3.5-9B-FP8}"
-CONCURRENT="${4:-10}"      # Peticiones concurrentes
-TOTAL="${5:-50}"           # Total de peticiones
+MODEL="${3:-Qwen/Qwen3.5-27B}"
+CONCURRENT="${4:-1000}"      # Peticiones concurrentes
+TOTAL="${5:-10000}"           # Total de peticiones
 PROMPT="Explica brevemente qué es la inteligencia artificial en 3 frases."
 
 echo "=== vLLM Stress Test ==="
