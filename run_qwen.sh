@@ -6,8 +6,11 @@
 
 set -e
 
-MODEL="Qwen/Qwen3.5-27B"
-#MODEL="Qwen/Qwen3.5-35B-A3B"
+#MODEL="unsloth/Qwen3.5-27B-GGUF"
+#MODEL="Qwen/Qwen3.5-27B-FP8"  # Requiere RTX 40xx+ (FP8 no soportado en Ampere/3090)
+#MODEL="Qwen/Qwen3.5-27B"      # FP16 ~54GB, no cabe en 48GB VRAM
+#MODEL="Qwen/Qwen3.5-35B-A3B"  # MoE: 35B total ~70GB FP16, no cabe en 48GB VRAM
+MODEL="QuantTrio/Qwen3.5-27B-AWQ"  # AWQ 4-bit ~14GB, ideal para 2x3090
 CONTAINER_NAME="vllm-qwen"
 PORT=8000
 
@@ -60,8 +63,11 @@ docker run -d \
     --ipc=host \
     vllm/vllm-openai:latest \
     --model ${MODEL} \
-    --gpu-memory-utilization 0.98 \
-    --max-model-len 131072 \
+    --tensor-parallel-size 2 \
+    --gpu-memory-utilization 0.95 \
+    --max-model-len 32768 \
+    --dtype auto \
+    --quantization awq \
     --trust-remote-code \
     --enable-auto-tool-choice \
     --tool-call-parser qwen3_coder \

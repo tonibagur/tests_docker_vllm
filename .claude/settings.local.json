@@ -14,7 +14,8 @@
       "Bash(sleep 120 && curl -s http://localhost:8000/health && echo \" - Servidor listo!\" || docker logs vllm-qwen --tail 30)",
       "Bash(curl -s http://localhost:8000/health)",
       "Bash(chmod:*)",
-      "Bash(python3 -m json.tool)"
+      "Bash(python3 -m json.tool)",
+      "WebFetch(domain:ollama.com)"
     ]
   }
 }
