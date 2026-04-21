@@ -14,8 +14,8 @@ from langchain_core.runnables import RunnableConfig
 from langgraph.graph import END, StateGraph
 
 # ── Config ──────────────────────────────────────────────────────────────
-BASE_URL = "http://localhost:11434/"
-MODEL = "qwen3.5:27b"
+BASE_URL = "http://localhost:8000/"
+MODEL = "Qwen/Qwen3.6-35B-A3B-FP8"
 MAX_TURNS = 10
 N_CONVERSATIONS = 3  # número de conversaciones en paralelo
 

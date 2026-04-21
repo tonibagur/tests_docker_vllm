@@ -4,7 +4,7 @@
 
 HOST="${1:-localhost}"
 PORT="${2:-8000}"
-MODEL="${3:-Qwen/Qwen3.5-27B}"
+MODEL="${3:-Qwen/Qwen3.6-35B-A3B-FP8}"
 CONCURRENT="${4:-1000}"      # Peticiones concurrentes
 TOTAL="${5:-10000}"           # Total de peticiones
 PROMPT="Explica brevemente qué es la inteligencia artificial en 3 frases."

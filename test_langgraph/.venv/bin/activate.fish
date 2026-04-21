@@ -33,7 +33,7 @@ end
 # Unset irrelevant variables.
 deactivate nondestructive
 
-set -gx VIRTUAL_ENV /home/inmatic-nebius-new/test_langgraph/.venv
+set -gx VIRTUAL_ENV /home/sparkinmatic1/tests_docker_vllm/test_langgraph/.venv
 
 set -gx _OLD_VIRTUAL_PATH $PATH
 set -gx PATH "$VIRTUAL_ENV/"bin $PATH

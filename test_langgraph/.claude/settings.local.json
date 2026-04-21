@@ -12,7 +12,21 @@
       "Bash(source /home/inmatic-nebius-new/test_langgraph/.venv/bin/activate)",
       "Bash(python3:*)",
       "Bash(/home/inmatic-nebius-new/test_langgraph/.venv/bin/python3 << 'EOF'\nimport httpx\n\n# Create a default client to see what limits are used\nclient = httpx.Client\\(\\)\nprint\\(f\"Default httpx client created\"\\)\n\n# Check the transport\ntransport = client._mounts['all://']\nprint\\(f\"Transport type: {type\\(transport\\)}\"\\)\n\n# Get pool info\npool = transport._pool\nprint\\(f\"Pool type: {type\\(pool\\)}\"\\)\nprint\\(f\"Pool max_connections: {pool.max_connections if hasattr\\(pool, 'max_connections'\\) else 'N/A'}\"\\)\nprint\\(f\"Pool max_keepalive_connections: {pool.max_keepalive_connections if hasattr\\(pool, 'max_keepalive_connections'\\) else 'N/A'}\"\\)\n\nclient.close\\(\\)\nEOF)",
-      "Bash(/home/inmatic-nebius-new/test_langgraph/.venv/bin/python3 << 'EOF'\nimport httpx\n\n# Check the DEFAULT_LIMITS from httpx config\nfrom httpx._config import DEFAULT_LIMITS\nprint\\(f\"httpx DEFAULT_LIMITS: max_connections={DEFAULT_LIMITS.max_connections}, max_keepalive_connections={DEFAULT_LIMITS.max_keepalive_connections}\"\\)\nEOF)"
+      "Bash(/home/inmatic-nebius-new/test_langgraph/.venv/bin/python3 << 'EOF'\nimport httpx\n\n# Check the DEFAULT_LIMITS from httpx config\nfrom httpx._config import DEFAULT_LIMITS\nprint\\(f\"httpx DEFAULT_LIMITS: max_connections={DEFAULT_LIMITS.max_connections}, max_keepalive_connections={DEFAULT_LIMITS.max_keepalive_connections}\"\\)\nEOF)",
+      "Bash(dpkg -l)",
+      "Bash(/home/sparkinmatic1/tests_docker_vllm/test_langgraph/.venv/bin/pip install *)",
+      "Bash(/home/sparkinmatic1/tests_docker_vllm/test_langgraph/.venv/bin/python *)",
+      "Bash(.venv/bin/pip list *)",
+      "Bash(.venv/bin/pip install *)",
+      "WebSearch",
+      "Bash(nvidia-smi)",
+      "Bash(sudo docker *)",
+      "Bash(docker run *)",
+      "Bash(sudo apt *)",
+      "WebFetch(domain:hub.docker.com)",
+      "WebFetch(domain:catalog.ngc.nvidia.com)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:docs.nvidia.com)"
     ]
   }
 }
